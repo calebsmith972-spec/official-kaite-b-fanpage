@@ -21,20 +21,20 @@
             --off-white: #f0f0f0;
         }
 
-       body {
+       html, body {
             background-color: var(--deep-black);
             color: var(--off-white);
             font-family: 'Space Mono', monospace;
             
-            /* THIS FIXES THE BLACK SPACE / SCROLL ISSUE */
-            width: 100vw;
-            overflow-x: hidden; 
-            max-width: 100%;
+            /* FIX FOR HORIZONTAL SCROLLBAR */
+            width: 100%;       /* Changed from 100vw to 100% */
+            max-width: 100%;   /* Ensures it never exceeds screen */
+            overflow-x: hidden; /* Cuts off anything sticking out */
             position: relative;
             
             cursor: crosshair; 
         }
-
+        
         /* Typography */
         .font-display { font-family: 'Syncopate', sans-serif; }
         .font-script { font-family: 'Grand Hotel', cursive; }
@@ -164,19 +164,31 @@
             
         </div>
     </nav>
-    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden group">
-<div class="absolute inset-0 z-0 scale-110 group-hover:scale-100 transition duration-[2s]">
-    
-    <video class="w-full h-full object-cover opacity-80 filter grayscale group-hover:grayscale-0 transition duration-[2s]" autoplay muted loop playsinline>
-        <source src="Sequence 01.mp4" type="video/mp4">
-        <img src="IMG_1341.JPG" alt="Fallback" class="w-full h-full object-cover">
-    </video>
+   <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden group">
+        <div class="absolute inset-0 z-0 scale-110 group-hover:scale-100 transition duration-[2s]">
+            <video 
+                class="w-full h-full object-cover opacity-60 filter grayscale group-hover:grayscale-0 transition duration-[2s]" 
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                webkit-playsinline 
+                disablePictureInPicture
+            >
+                <source src="Sequence 01.mp4" type="video/mp4">
+                <img src="IMG_1341.JPG" alt="Fallback" class="w-full h-full object-cover">
+            </video>
 
-    <div class="absolute inset-0 bg-gradient-to-b from-black via-black/50 to-black"></div>
-    <div class="absolute inset-0 bg-pink-500/10 mix-blend-overlay animate-pulse"></div>
-</div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-black/50 to-black"></div>
+            <div class="absolute inset-0 bg-pink-500/10 mix-blend-overlay animate-pulse"></div>
+        </div>
 
         <div class="container mx-auto px-4 z-10 text-center flex flex-col items-center">
+            
+            <p class="reveal font-script text-5xl md:text-7xl text-pink-500 mb-6 transform -rotate-6 drop-shadow-[0_0_10px_rgba(255,105,180,0.8)] hover:scale-125 transition-transform duration-300">
+                Happy Birthday
+            </p>
+
             <h1 class="font-display text-[15vw] leading-[0.75] font-black uppercase tracking-tighter mix-blend-difference opacity-100 mb-8 glitch-aggressive text-white transition-all hover:scale-105 hover:skew-x-12" data-text="KATIE B">
                 KATIE B
             </h1>
@@ -198,7 +210,7 @@
                 </a>
             </div>
         </div>
-        </header>
+    </header>
 
   <section id="tribute" class="py-20 bg-zinc-900 border-y-8 border-acid-green relative overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, #000 0, #000 10px, #ccff00 10px, #ccff00 20px);"></div>
